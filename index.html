@@ -761,11 +761,8 @@ html[data-theme="term"] body{padding-bottom:56px !important}
 <div style="position: sticky; top: 16px; z-index: 50; padding: 16px 20px 0; box-sizing: border-box">
 <div style="max-width: 1160px; margin: 0 auto; background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 10px 12px 10px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 4px 5px 0 var(--shadow)">
 <a href="#top" class="disp" style="font-weight: 700; font-size: 19px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 4px; background: var(--accent); display: inline-block; transform: rotate(45deg)"></span>Subrat Kumar Padhy</a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a class="nl" href="#projects">Projects</a>
-<a class="nl" href="#github">GitHub</a>
-<a class="nl" href="#hackathons">Achievements</a>
-<a class="nl" href="#skills">Skills</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px; font-weight: 500">
+<a id="nav-contact" class="btn" href="#contact" style="background: var(--card); color: var(--ink); border: 1px solid var(--line); padding: 12px 22px; border-radius: 999px; font-weight: 600">Contact me</a>
 <a id="resbtn" class="btn" href="#resume" style="background: var(--accent); color: var(--btnInk); padding: 12px 22px; border-radius: 999px; font-weight: 600">Resume</a>
 </nav>
 </div>
@@ -1041,7 +1038,7 @@ oculus/  interlock/  znode/  care-connect/  +5 more</pre>
 <div class="mono sec" style="font-size: 15px; color: var(--cAcc); font-weight: 500">06 &nbsp;CONTACT</div>
 <h2 class="disp reveal" style="margin: 0; font-size: 96px; line-height: 0.98; letter-spacing: -0.05em; font-weight: 700; max-width: 900px">Let's build something <span style="color: var(--cAcc)">secure</span> together.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<button id="hirebtn" type="button" style="background: var(--cBtn); color: var(--cBtnInk); border: 0; font-family: inherit; font-weight: 600; font-size: 18px; padding: 18px 32px; border-radius: 999px; cursor: pointer">$ sudo hire me <span class="arrow">→</span></button>
+<button id="hirebtn" type="button" style="background: var(--cBtn); color: var(--cBtnInk); border: 0; font-family: inherit; font-weight: 600; font-size: 18px; padding: 18px 32px; border-radius: 999px; cursor: pointer">$ contact me <span class="arrow">→</span></button>
 <a href="https://www.linkedin.com/in/subratkumarpadhy444" target="_blank" rel="noopener" style="border: 2px solid var(--cInk); font-weight: 600; font-size: 18px; padding: 16px 30px; border-radius: 999px">LinkedIn</a>
 <a href="https://github.com/subratkumarpadhy4" target="_blank" rel="noopener" style="border: 2px solid var(--cInk); font-weight: 600; font-size: 18px; padding: 16px 30px; border-radius: 999px">GitHub</a>
 </div>
@@ -1049,9 +1046,9 @@ oculus/  interlock/  znode/  care-connect/  +5 more</pre>
 </div>
 </div>
 
-<div id="hire-modal" class="mono" role="dialog" aria-modal="true" aria-label="Hire Subrat Kumar Padhy">
+<div id="hire-modal" class="mono" role="dialog" aria-modal="true" aria-label="Contact Subrat Kumar Padhy">
 <div class="hire-win">
-<div class="hhg-lb-bar"><span>● ● ● &nbsp;sudo hire subrat --channel=direct</span><button id="hire-close" type="button" class="hhg-lb-close">[esc] close</button></div>
+<div class="hhg-lb-bar"><span>● ● ● &nbsp;contact subrat --channel=direct</span><button id="hire-close" type="button" class="hhg-lb-close">[esc] close</button></div>
 <div class="hire-body">
 <div class="hire-log">
 <div>to: <span style="color:#5CE1E6;text-transform:none !important">padhysubratkumar7@gmail.com</span></div>
@@ -1212,7 +1209,7 @@ if (blobUrl) URL.revokeObjectURL(blobUrl);
 });
 }
 _startHire() {
-const btn = document.getElementById('hirebtn'), modal = document.getElementById('hire-modal');
+const btn = document.getElementById('hirebtn'), navBtn = document.getElementById('nav-contact'), modal = document.getElementById('hire-modal');
 const closeBtn = document.getElementById('hire-close'), copyBtn = document.getElementById('hire-copy');
 const subIn = document.getElementById('hire-sub'), msgIn = document.getElementById('hire-msg');
 const gmailA = document.getElementById('hire-gmail'), mailtoA = document.getElementById('hire-mailto');
@@ -1256,6 +1253,7 @@ ta.remove();
 const onBg = (e) => { if (e.target === modal) close(); };
 const onKey = (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); };
 if (btn) btn.addEventListener('click', open);
+if (navBtn) navBtn.addEventListener('click', open);
 if (closeBtn) closeBtn.addEventListener('click', close);
 if (copyBtn) copyBtn.addEventListener('click', onCopy);
 if (subIn) subIn.addEventListener('input', syncLinks);
@@ -1264,6 +1262,7 @@ modal.addEventListener('click', onBg);
 window.addEventListener('keydown', onKey);
 this._cleanup.push(() => {
 if (btn) btn.removeEventListener('click', open);
+if (navBtn) navBtn.removeEventListener('click', open);
 if (closeBtn) closeBtn.removeEventListener('click', close);
 if (copyBtn) copyBtn.removeEventListener('click', onCopy);
 if (subIn) subIn.removeEventListener('input', syncLinks);
@@ -1554,7 +1553,7 @@ clear: () => { if (out) out.textContent = ''; }
 };
 const run = (raw) => {
 const c = raw.trim().toLowerCase(); if (!c) return; say('$ ' + c);
-if (c === 'sudo hire subrat' || c === 'sudo hire me') { say('opening contact...'); if (this._openHire) this._openHire(); return; }
+if (c === 'contact me' || c === 'sudo hire subrat' || c === 'sudo hire me') { say('opening contact...'); if (this._openHire) this._openHire(); return; }
 if (cmds[c]) cmds[c](); else say('command not found: ' + c + ' (try help)');
 };
 if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { run(inp.value); inp.value = ''; } });
