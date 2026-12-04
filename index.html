@@ -630,8 +630,6 @@ html[data-theme="term"] body{padding-bottom:56px !important}
 .gh-raw,.gh-raw *{text-transform:none !important}
 .gh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .gh-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.gh-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);background:rgba(10,10,10,0.94);color:var(--accentText);font-size:12px}
-.gh-dot-live{width:7px;height:7px;background:#39FF14;display:inline-block;box-shadow:0 0 8px #39FF14}
 .gh-btn{background:rgba(10,10,10,0.94);border:1px solid var(--line);color:var(--ink);padding:6px 12px;font-size:12px;cursor:pointer;transition:border-color .2s,color .2s}
 .gh-btn:hover{border-color:#39FF14;color:#39FF14}
 .gh-box{background:rgba(10,10,10,0.94);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -932,7 +930,6 @@ oculus/  interlock/  znode/  care-connect/  +5 more</pre>
 <h2 class="disp reveal" style="margin: 0; font-size: 64px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 700">Live code &amp; commits</h2>
 </div>
 <div class="gh-meta mono">
-<span class="gh-badge"><span class="gh-dot-live" aria-hidden="true"></span><span id="gh-status">syncing @subratkumarpadhy4...</span></span>
 <button id="gh-refresh" type="button" class="gh-btn">$ refresh</button>
 <a class="gh-btn" href="https://github.com/subratkumarpadhy4" target="_blank" rel="noopener">@subratkumarpadhy4 -&gt;</a>
 </div>
@@ -1391,17 +1388,9 @@ const USER = 'subratkumarpadhy4';
 const CACHE_KEY = 'skp_gh_cache_v3';
 const TTL = 20 * 60 * 1000;
 const $ = (id) => document.getElementById(id);
-const statusEl = $('gh-status'), refreshBtn = $('gh-refresh'), monthsEl = $('gh-months'), gridEl = $('gh-grid');
+const refreshBtn = $('gh-refresh'), monthsEl = $('gh-months'), gridEl = $('gh-grid');
 const inspectEl = $('gh-inspect'), activeDaysEl = $('gh-active-days');
 if (!gridEl) return;
-const ago = (iso) => {
-if (!iso) return '--';
-const s = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-if (s < 60) return s + 's ago';
-const m = Math.floor(s / 60); if (m < 60) return m + 'm ago';
-const h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
-const d = Math.floor(h / 24); return d + 'd ago';
-};
 const fallback = { total: { lastYear: 1592 }, contributions: [] };
 const setInspector = (text, count, date) => {
 if (!inspectEl) return;
@@ -1416,12 +1405,11 @@ inspectEl.appendChild(document.createTextNode(' :: ' + count + ' contribution' +
 inspectEl.appendChild(document.createTextNode(text));
 }
 };
-const render = (contrib, sourceLabel) => {
+const render = (contrib) => {
 const days = (contrib && Array.isArray(contrib.contributions)) ? contrib.contributions : [];
 const totalContrib = (contrib && contrib.total && typeof contrib.total.lastYear === 'number') ? contrib.total.lastYear : '--';
 let active = 0;
 for (let i = 0; i < days.length; i++) if (days[i].count > 0) active++;
-if (statusEl) statusEl.textContent = '@' + USER + ' · ' + sourceLabel;
 if (activeDaysEl) {
 const totalStr = typeof totalContrib === 'number' ? totalContrib.toLocaleString() : totalContrib;
 activeDaysEl.textContent = days.length ? (totalStr + ' contributions · ' + active + ' active days') : (totalStr + ' contributions (last year)');
@@ -1482,21 +1470,23 @@ const raw = localStorage.getItem(CACHE_KEY);
 if (raw) {
 const parsed = JSON.parse(raw);
 if (parsed && parsed.ts && (Date.now() - parsed.ts < TTL) && parsed.data) {
-render(parsed.data, 'cached (' + ago(new Date(parsed.ts).toISOString()) + ')');
+render(parsed.data);
 return;
 }
 }
 } catch (e) {}
 }
-if (statusEl) statusEl.textContent = 'syncing @' + USER + '...';
+if (refreshBtn) refreshBtn.textContent = '$ syncing...';
 try {
 const res = await fetch('https://github-contributions-api.jogruber.de/v4/' + USER + '?y=last');
 if (!res.ok) throw new Error('HTTP ' + res.status);
 const data = await res.json();
 try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
-render(data, 'live api');
+render(data);
 } catch (err) {
-render(fallback, 'offline snapshot');
+render(fallback);
+} finally {
+if (refreshBtn) refreshBtn.textContent = '$ refresh';
 }
 };
 const onRefresh = () => load(true);
