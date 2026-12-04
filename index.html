@@ -570,19 +570,29 @@ html[data-flash] #flash{opacity:1}
 html[data-theme="term"]{--muted:#c3cfc6 !important}
 html[data-theme="term"] #about p{text-transform:none !important;font-family:Inter,system-ui,-apple-system,sans-serif !important;font-size:17px !important;line-height:1.75 !important;color:#e6ece8 !important;max-width:560px !important;text-wrap:pretty}
 html[data-theme="term"] #rain{opacity:.35}
-html[data-theme="term"] .ptgrid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-html[data-theme="term"] .pt{border:1px solid var(--line);background:rgba(57,255,20,.03);display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+html[data-theme="term"] .ptgrid{display:flex !important;flex-wrap:nowrap;overflow-x:auto;gap:20px;padding:6px 2px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-color:#39FF14 #141815;scrollbar-width:thin}
+html[data-theme="term"] .ptgrid::-webkit-scrollbar{height:6px}
+html[data-theme="term"] .ptgrid::-webkit-scrollbar-track{background:#141815;border:1px solid #1E2520}
+html[data-theme="term"] .ptgrid::-webkit-scrollbar-thumb{background:#2E3A30}
+html[data-theme="term"] .ptgrid::-webkit-scrollbar-thumb:hover{background:#39FF14}
+html[data-theme="term"] .pt{flex:0 0 clamp(290px,31.2%,356px);scroll-snap-align:start;border:1px solid var(--line);background:rgba(10,10,10,0.94);display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+@media (max-width:700px){html[data-theme="term"] .pt{flex:0 0 84%}#projects{padding:24px 20px 80px !important}}
 html[data-theme="term"] .pt:hover{border-color:#39FF14;box-shadow:0 0 22px rgba(57,255,20,.18);transform:translateY(-3px)}
 html[data-theme="term"] .pt-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
 html[data-theme="term"] .pt-tag{color:#FFD84D}
-html[data-theme="term"] .pt-body{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1}
-html[data-theme="term"] .pt-cmd{font-size:13px;color:#39FF14}
+html[data-theme="term"] .pt-body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+html[data-theme="term"] .pt-cmd{font-size:12px;color:#39FF14}
 html[data-theme="term"] .pt-name{margin:0 !important}
-html[data-theme="term"] .pt-body p{margin:0 !important;font-size:16px !important}
-html[data-theme="term"] .pt-row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+html[data-theme="term"] .pt-body p{margin:0 !important;font-size:14.5px !important;line-height:1.55 !important}
+html[data-theme="term"] .pt-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13px}
 html[data-theme="term"] .pt-k{color:#5DA9FF;font-size:12px;min-width:44px}
-html[data-theme="term"] .pt-repo{margin-top:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line);color:#5CE1E6;font-size:14px}
-html[data-theme="term"] .pt-repo:hover{color:#39FF14}
+html[data-theme="term"] .pt-repo{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line);color:#5CE1E6;font-size:13px}
+html[data-theme="term"] .pt-repo:hover,html[data-theme="term"] .pt-repo a:hover{color:#39FF14}
+html[data-theme="term"] .pt-live{color:#FFD84D}
+.proj-ctrl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.proj-btn{background:rgba(10,10,10,0.94);border:1px solid var(--line);color:var(--ink);padding:6px 12px;font-size:13px;cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
+.proj-btn:hover:not(:disabled){border-color:#39FF14;color:#39FF14}
+.proj-btn:disabled{opacity:.35;cursor:default}
 html[data-theme="term"] #top{min-height:calc(100vh - 120px) !important;display:flex !important;flex-direction:column !important;justify-content:center !important;padding:24px 40px 48px !important;gap:28px !important;box-sizing:border-box !important}
 html[data-theme="term"] #top .hrow{align-items:center !important;gap:48px !important}
 html[data-theme="term"] #top .hrow>div:first-child{gap:20px !important}
@@ -775,7 +785,7 @@ name:  subrat kumar padhy
 role:  web3 &amp; ai security developer
 edu:   b.tech · srm university ap · 2029
 <b>$ ls ~/projects</b>
-interlock/  oculus/  znode/</pre>
+interlock/  sentinelx/  znode/  oculus/  +5 more</pre>
 <div class="rise d4 mono" style="font-size: 17px; font-weight: 500; display: flex; align-items: center; gap: 10px"><span style="color: var(--accentText)">&gt;</span><span class="typing">web3 · ai security · full-stack</span></div>
 <div class="rise d5" style="display: flex; flex-wrap: wrap; gap: 16px">
 <a class="btn" href="#projects" style="background: var(--accent); color: var(--btnInk); font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 999px; border: 2px solid var(--line)">See my work <span class="arrow">→</span></a>
@@ -889,15 +899,28 @@ interlock/  oculus/  znode/</pre>
 </div>
 
 <!-- PROJECTS -->
-<div id="projects" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<div id="projects" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 88px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
+<div class="gh-head">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div class="mono sec" style="font-size: 15px; color: var(--accentText); font-weight: 500">02 &nbsp;PROJECTS</div>
 <h2 class="disp reveal" style="margin: 0; font-size: 64px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 700">Things I've built</h2>
 </div>
-<div class="tonly ptgrid">
-<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;interlock/README.md</span><span class="pt-tag">web3 · ai security</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat interlock/README.md</div><h3 class="pt-name">Interlock</h3><p>A decentralized security framework that checks smart contracts for vulnerabilities, verifies trust and monitors threats. Presented at Hacker House Goa 2026.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">Solidity</span><span class="chip">Smart contracts</span><span class="chip">Trust verification</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4" target="_blank" rel="noopener"><span>$ git clone interlock</span><span>view on github -&gt;</span></a></div></div>
-<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;oculus/README.md</span><span class="pt-tag">chrome extension</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat oculus/README.md</div><h3 class="pt-name">Oculus</h3><p>Real-time phishing protection that also stops typosquatting and agent spoofing, with one-click security toggles.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">HTML/CSS</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/oculus_hhgoa" target="_blank" rel="noopener"><span>$ git clone oculus_hhgoa</span><span>view on github -&gt;</span></a></div></div>
-<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;znode/README.md</span><span class="pt-tag">scada dashboard</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat znode/README.md</div><h3 class="pt-name">ZNode</h3><p>A full-stack monitoring system: a Python simulator, a Node.js edge engine and a React WebGL 3D floor view tracking multiple machines in real time.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">WebGL</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/ZNode" target="_blank" rel="noopener"><span>$ git clone znode</span><span>view on github -&gt;</span></a></div></div>
+<div class="proj-ctrl mono">
+<span id="proj-pos">01-03 / 09</span>
+<button id="proj-prev" type="button" class="proj-btn" aria-label="Scroll projects left">&lt;</button>
+<button id="proj-next" type="button" class="proj-btn" aria-label="Scroll projects right">&gt;</button>
+</div>
+</div>
+<div id="proj-track" class="tonly ptgrid">
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;interlock/README.md</span><span class="pt-tag">web3 · ai security</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat interlock/README.md</div><h3 class="pt-name">Interlock</h3><p>Solidity policy wallet enforcing spend caps and EIP-712 signatures on-chain; cut attack success from 89% to 11%.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">Solidity</span><span class="chip">Foundry</span><span class="chip">EIP-712</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4" target="_blank" rel="noopener"><span>$ git clone interlock</span><span>github -&gt;</span></a></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;sentinelx/README.md</span><span class="pt-tag">ai · deepfake shield</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat sentinelx/README.md</div><h3 class="pt-name">SentinelX</h3><p>Chrome extension and FastAPI forensic hub detecting live video deepfakes with PyTorch (Xception) and OpenCV.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">MongoDB</span></span></div><a class="pt-repo" href="https://github.com/JenaPriyanshu003/sentinelx" target="_blank" rel="noopener"><span>$ git clone sentinelx</span><span>github -&gt;</span></a></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;znode/README.md</span><span class="pt-tag">3d scada · telemetry</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat znode/README.md</div><h3 class="pt-name">ZNode</h3><p>Industrial telemetry with a Python simulator, Node.js edge engine, and interactive Three.js 3D factory floor.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">Three.js</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/ZNode" target="_blank" rel="noopener"><span>$ git clone znode</span><span>github -&gt;</span></a></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;oculus/README.md</span><span class="pt-tag">chrome extension</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat oculus/README.md</div><h3 class="pt-name">Oculus</h3><p>AI-powered Chrome extension catching zero-day phishing, typosquatting, and spoofed pages in under 500ms.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Gemini</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/oculus_hhgoa" target="_blank" rel="noopener"><span>$ git clone oculus_hhgoa</span><span>github -&gt;</span></a></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;orbit/README.md</span><span class="pt-tag">agentic fraud · graph</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat hhgoa/README.md</div><h3 class="pt-name">Orbit</h3><p>Agentic fraud investigation system on TigerGraph using MCP tools and LLM reasoning with case memory.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">TypeScript</span><span class="chip">TigerGraph</span><span class="chip">MCP</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/HHGoa" target="_blank" rel="noopener"><span>$ git clone HHGoa</span><span>github -&gt;</span></a></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;care-connect/README.md</span><span class="pt-tag">ai · healthtech</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat care-connect/README.md</div><h3 class="pt-name">Care-Connect</h3><p>AI medical scribe for 22+ Indian languages with live transcription, SOAP notes, and bilingual prescriptions.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span></span></div><div class="pt-repo"><a href="https://github.com/subratkumarpadhy4/Care-Connect" target="_blank" rel="noopener">github -&gt;</a><a class="pt-live" href="https://care-connect-xi-brown.vercel.app" target="_blank" rel="noopener">live demo -&gt;</a></div></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;organease/README.md</span><span class="pt-tag">healthtech · mern</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat organease/README.md</div><h3 class="pt-name">OrganEase</h3><p>Organ matching and transfer coordination platform streamlining donor, recipient, and hospital workflows.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span></span></div><div class="pt-repo"><a href="https://github.com/subratkumarpadhy4/organease" target="_blank" rel="noopener">github -&gt;</a><a class="pt-live" href="https://organease.vercel.app" target="_blank" rel="noopener">live demo -&gt;</a></div></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;deepguard/README.md</span><span class="pt-tag">webrtc · ai security</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat deepguard/README.md</div><h3 class="pt-name">DeepGuard</h3><p>Real-time WebRTC media stream interceptor and detection pipeline flagging synthetic audio and video scams.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">WebRTC</span><span class="chip">JavaScript</span><span class="chip">AI Pipeline</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/DeepGuard" target="_blank" rel="noopener"><span>$ git clone DeepGuard</span><span>github -&gt;</span></a></div></div>
+<div class="pt"><div class="pt-bar mono"><span>● ● ● &nbsp;c2/README.md</span><span class="pt-tag">security · systems</span></div><div class="pt-body mono"><div class="pt-cmd">$ cat c2/README.md</div><h3 class="pt-name">C2</h3><p>Go-based command-and-control framework workspace exploring modular agents, session graphs, and operator flows.</p><div class="pt-row"><span class="pt-k">stack</span><span><span class="chip">Go</span><span class="chip">CLI</span><span class="chip">Networking</span></span></div><a class="pt-repo" href="https://github.com/subratkumarpadhy4/c2" target="_blank" rel="noopener"><span>$ git clone c2</span><span>github -&gt;</span></a></div></div>
 </div>
 
 </div>
@@ -1104,6 +1127,40 @@ this._startGithub();
 this._startGallery();
 this._startHire();
 this._startResume();
+this._startProjects();
+}
+_startProjects() {
+const track = document.getElementById('proj-track'), prev = document.getElementById('proj-prev'), next = document.getElementById('proj-next'), pos = document.getElementById('proj-pos');
+if (!track) return;
+const cards = Array.prototype.slice.call(track.querySelectorAll('.pt'));
+const total = cards.length;
+const sync = () => {
+if (!cards.length) return;
+const step = cards[0].offsetWidth + 20;
+const first = Math.min(total, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+const visible = Math.max(1, Math.floor((track.clientWidth + 20) / step));
+const last = Math.min(total, first + visible - 1);
+if (pos) pos.textContent = String(first).padStart(2, '0') + (last > first ? '-' + String(last).padStart(2, '0') : '') + ' / ' + String(total).padStart(2, '0');
+if (prev) prev.disabled = track.scrollLeft <= 4;
+if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+};
+const move = (dir) => {
+const step = cards[0] ? (cards[0].offsetWidth + 20) : 340;
+track.scrollBy({ left: dir * step, behavior: 'smooth' });
+};
+const onPrev = () => move(-1);
+const onNext = () => move(1);
+if (prev) prev.addEventListener('click', onPrev);
+if (next) next.addEventListener('click', onNext);
+track.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+sync();
+this._cleanup.push(() => {
+if (prev) prev.removeEventListener('click', onPrev);
+if (next) next.removeEventListener('click', onNext);
+track.removeEventListener('scroll', sync);
+window.removeEventListener('resize', sync);
+});
 }
 _startResume() {
 const btn = document.getElementById('resbtn'), modal = document.getElementById('res-modal');
@@ -1473,7 +1530,7 @@ go('github');
 const cmds = {
 help: () => say('commands: whoami, projects, github, resume, skills, achievements, contact, clear'),
 whoami: () => { say('subrat kumar padhy - web3 & ai security developer'); say('b.tech undergrad, srm university ap, class of 2029'); go('about'); },
-projects: () => { say('interlock/  oculus/  znode/'); go('projects'); },
+projects: () => { say('interlock/  sentinelx/  znode/  oculus/  orbit/  care-connect/  organease/  deepguard/  c2/'); go('projects'); },
 github: showGh,
 gh: showGh,
 resume: () => { say('opening resume...'); if (this._openResume) this._openResume(); },
